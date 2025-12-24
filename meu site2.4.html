@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySite</title>
+    <meta name="description" content="Criação de sites com modelo HTML, CSS e JavaScript puro">
+    <meta name="keywords" content="criação de sites, modelo HTML, desenvolvimento web, site responsivo">
+    <meta name="author" content="Desenvolvedor">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+        /* Reset básico melhorado */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+        
+        /* Container principal */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header melhorado */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Navegação acessível */
+        nav[role="navigation"] ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav[role="navigation"] a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        nav[role="navigation"] a:hover {
+            color: #2563eb;
+        }
+        
+        /* Botão mobile acessível */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #2563eb;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .menu-toggle:focus {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        /* Cards responsivos */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Formulário acessível */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #2563eb;
+            outline: none;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav[role="navigation"] ul {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s;
+            }
+            
+            nav[role="navigation"].active ul {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Utilidades */
+        .btn {
+            display: inline-block;
+            background: #ef4444;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #dc2626;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            border: 0;
+        }
+    </style>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Header com ARIA labels -->
+    <header role="banner">
+        <div class="container header-content">
+            <a href="#home" class="logo">
+                <i class="fas fa-code"></i>
+                MySite
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav role="navigation" id="mainNav">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#services">Serviços</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <h1>Criação de sites modernos</h1>
+                <p>Sites completos com HTML, CSS e JavaScript</p>
+                <a href="#services" class="btn">Ver Serviços</a>
+            </div>
+        </section>
+
+        <section id="services" class="container" style="padding: 4rem 0;">
+            <div class="section-title">
+                <h2>Nossos Serviços</h2>
+                <p>Soluções web completas para seu site com base no seu negócio</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="card">
+                    <h3>Web Design</h3>
+                    <p>Criação de sites modernos e responsivos que funcionam em todos os dispositivos.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Desenvolvimento</h3>
+                    <p>Soluções web personalizadas com as melhores tecnologias do mercado.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Otimização</h3>
+                    <p>Melhoria de performance e SEO para aumentar sua visibilidade online.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="container" style="padding: 4rem 0;">
+            <div class="section-title">
+                <h2>Sobre Nós</h2>
+                <p>Conheça nossa história e missão</p>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <p style="margin-bottom: 1rem;">Somos uma equipe dedicada à criação de soluções web eficientes e acessíveis.</p>
+                <p>Nosso objetivo é democratizar o acesso à tecnologia, criando sites que qualquer pessoa possa usar e manter.</p>
+            </div>
+        </section>
+
+        <section id="contact" class="container" style="padding: 4rem 0;">
+            <div class="section-title">
+                <h2>Entre em Contato</h2>
+                <p>Tire suas dúvidas ou solicite um orçamento</p>
+            </div>
+            
+            <!-- COLE O NOVO FORMULÁRIO AQUI -->
+    <form class="contact-form" id="contactForm">
+        <div class="form-group">
+            <label for="name" class="form-label">Nome completo</label>
+            <input type="text" id="name" name="name" class="form-input" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="email" id="email" name="email" class="form-input" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="phone" class="form-label">Telefone (opcional)</label>
+            <input type="tel" id="phone" name="phone" class="form-input">
+        </div>
+        
+        <div class="form-group">
+            <label for="message" class="form-label">Dúvidas / Detalhes do Orçamento</label>
+            <textarea id="message" name="message" class="form-input" rows="5" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn">Enviar Mensagem</button>
+    </form>
+
+    <!-- E ESTA SEÇÃO DE CONTATOS DIRETOS TAMBÉM -->
+    <div style="max-width: 600px; margin: 3rem auto 0; text-align: center;">
+        <h3 style="margin-bottom: 1rem;">Ou entre em contato diretamente</h3>
+        <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-envelope" style="color: #2563eb;"></i>
+                <span>georgedavidalves2@gmail.com</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-phone" style="color: #2563eb;"></i>
+                <span>(21) 97876-1195</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-whatsapp" style="color: #25D366;"></i>
+                <a href="https://wa.me/5521978761195" style="color: #333; text-decoration: none;">WhatsApp</a>
+            </div>
+        </div>
+    </div>
+</section>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <div class="container">
+            <div style="text-align: center;">
+                <p style="margin-bottom: 1rem;">© 2023 Site Básico. Todos os direitos reservados.</p>
+                <div style="display: flex; justify-content: center; gap: 1rem;">
+                    <a href="#" aria-label="Facebook" style="color: white;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram" style="color: white;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter" style="color: white;"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile acessível
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        
+        menuToggle.addEventListener('click', () => {
+            const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', !isExpanded);
+            mainNav.classList.toggle('active');
+            
+            // Atualiza ícone
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+        
+        // Fecha menu ao clicar em link
+        document.querySelectorAll('#mainNav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.querySelector('i').classList.remove('fa-times');
+                menuToggle.querySelector('i').classList.add('fa-bars');
+            });
+        });
+        
+        
+        // =============================================
+        // CONFIGURAÇÃO DO ENVIO DE EMAIL (EMAILJS)
+        // =============================================
+        
+        // 1. INICIALIZE O EMAILJS (SUBSTITUA A CHAVE ABAIXO)
+        // Obtenha sua Public Key em: https://www.emailjs.com/
+        emailjs.init('q4OMZyB6hMkvv4640'); // ← TROQUE ISSO!
+        
+        // 2. ENVIO DO FORMULÁRIO
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Mostra feedback visual de carregamento
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+            submitBtn.disabled = true;
+            
+            // 3. ENVIA O EMAIL (SUBSTITUA OS IDs ABAIXO)
+            emailjs.sendForm(
+                'service_6dz65xm',      // ← Seu Service ID do EmailJS
+                'template_dkhu7wf',     // ← Seu Template ID do EmailJS
+                this                   // ← O formulário em si
+            )
+            .then(function(response) {
+                // SUCESSO
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Enviado!';
+                submitBtn.style.background = '#10b981';
+                
+                // Limpa o formulário após 2 segundos
+                setTimeout(() => {
+                    document.getElementById('contactForm').reset();
+                    submitBtn.textContent = originalText;
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = '#ef4444';
+                }, 2000);
+                
+                // Feedback adicional
+                alert('✔️ Orçamento solicitado! Entrarei em contato em breve.');
+            }, function(error) {
+                // ERRO
+                submitBtn.textContent = 'Erro ao enviar';
+                submitBtn.style.background = '#dc2626';
+                
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                    submitBtn.style.background = '#ef4444';
+                }, 3000);
+                
+                console.error('Erro EmailJS:', error);
+                alert('❌ Houve um erro. Entre em contato diretamente pelo telefone.');
+            });
+        });
+    </script>
+</body>
+</html>
